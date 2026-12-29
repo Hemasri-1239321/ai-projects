@@ -2,7 +2,7 @@
 
 Sorts photos of garbage into 6 recycling classes: cardboard, glass, metal, paper, plastic and trash, using a pretrained ResNet-18 in PyTorch.
 
-**Live demo:** [waste-hemasri.streamlit.app](https://waste-hemasri.streamlit.app). Take a photo of an item or pick a sample, and it shows the class and the part of the photo that decided it.
+**Live demo:** [snapsort-hemasri.streamlit.app](https://snapsort-hemasri.streamlit.app). Take a photo of an item or pick a sample, and it shows the class and the part of the photo that decided it.
 
 **Data:** [TrashNet](https://github.com/garythung/trashnet), 2,527 photos. Stratified 70 / 15 / 15 split: 1,766 train, 377 validation, 384 test.
 
