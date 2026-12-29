@@ -2,7 +2,9 @@
 
 Sorts photos of garbage into 6 recycling classes: cardboard, glass, metal, paper, plastic and trash, using a pretrained ResNet-18 in PyTorch.
 
-**Data:** TrashNet, 2,527 photos. Stratified 70 / 15 / 15 split: 1,766 train, 377 validation, 384 test.
+**Live demo:** [waste-hemasri.streamlit.app](https://waste-hemasri.streamlit.app). Take a photo of an item or pick a sample, and it shows the class and the part of the photo that decided it.
+
+**Data:** [TrashNet](https://github.com/garythung/trashnet), 2,527 photos. Stratified 70 / 15 / 15 split: 1,766 train, 377 validation, 384 test.
 
 ## Results
 | Experiment | Trainable params | Val acc | Test acc |
@@ -32,8 +34,24 @@ Fine-tuning `layer4` with a small learning rate (1e-4), a faster one for the new
 
 ![20 wrong predictions](wrong_predictions.png)
 
-## Next steps
-- Grad-CAM heatmaps to see which part of the photo the model looks at
-- A Gradio demo: upload a photo and get a prediction
+## What the heatmaps show
+The demo uses Grad-CAM. It splits the photo into 7 x 7 areas and scores how much each one pushed towards the answer.
+- On the sample photos the model mostly looks at the item, not at the background.
+- A glass jar photographed from below is called metal (97% sure), and the heatmap sits on its round base. That matches the glass → metal mistakes above.
 
-**Tools:** PyTorch, torchvision, scikit-learn, Kaggle GPU (T4)
+## The demo
+- `app.py` is the Streamlit app and `waste_model.onnx` is the fine-tuned model.
+- `export_onnx.py` converts the PyTorch model to ONNX, so the app doesn't need PyTorch and stays small. The converted model gets 337 of the 384 test photos right, and the notebook got 338.
+
+Run it on your computer:
+
+```
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+## Next steps
+- Add photos with messy backgrounds. TrashNet only has single items on a plain background.
+- Add more glass photos taken from above and below, because the round base gets mistaken for a can.
+
+**Tools:** PyTorch, torchvision, scikit-learn, ONNX Runtime, Streamlit, Kaggle GPU (T4)
